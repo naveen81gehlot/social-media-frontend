@@ -36,7 +36,8 @@ import { setMessages } from './redux/messageSlice.js'
 
 
 
-export const serverUrl="http://localhost:8000"
+//export const serverUrl="http://localhost:8000"
+export const serverUrl="https://social-media-backend-ir9z.onrender.com"
 
 function App() {
       //calling the react hooks

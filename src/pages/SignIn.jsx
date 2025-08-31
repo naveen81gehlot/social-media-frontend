@@ -9,6 +9,7 @@ import ClipLoader from "react-spinners/ClipLoader"
 import { useNavigate } from "react-router-dom";
 import {useDispatch} from 'react-redux'
 import { setUserData } from "../redux/userSlice";
+import { serverUrl } from "../App";
 
 
 
@@ -67,11 +68,12 @@ function SignIn() {
        if (!identifier|| !password) {
          toast.warn("Please fill in all fields", { position: "top-center" });
         return;
+        
        }
 
       try {
            setLoading(true);
-           const result = await axios.post('http://localhost:8000/api/auth/signin', {
+           const result = await axios.post(`${serverUrl}/api/auth/signin`, {
              identifier: formData.identifier,
              password: formData.password
             }, { withCredentials: true });

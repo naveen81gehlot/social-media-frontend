@@ -9,6 +9,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from "react-router-dom";
 import {useDispatch} from 'react-redux'
 import { setUserData } from "../redux/userSlice";
+import { serverUrl } from "../App";
 
 
 
@@ -69,7 +70,7 @@ function SignUp() {
     return;
   }
       try {
-        const result = await axios.post(`http://localhost:8000/api/auth/signup`,
+        const result = await axios.post(`${serverUrl}/api/auth/signup`,
           {name,email,userName,password},{withCredentials:true})
           
 
